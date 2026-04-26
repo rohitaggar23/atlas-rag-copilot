@@ -1,0 +1,6 @@
+{"query":"When is a red-team review mandatory for a generative AI application?","expected_document_ids":["01-ai-governance-policy"]}
+{"query":"How often do Tier 3 models need independent validation after launch?","expected_document_ids":["02-model-risk-management-standard"]}
+{"query":"How long can production prompt and response logs be retained by default?","expected_document_ids":["03-data-retention-and-pii-standard"]}
+{"query":"What controls are required when the model can execute code?","expected_document_ids":["04-security-controls-for-genai"]}
+{"query":"How quickly must containment actions start for a Severity 1 incident?","expected_document_ids":["05-incident-response-runbook"]}
+{"query":"What vendor changes trigger a re-assessment?","expected_document_ids":["06-vendor-assessment-policy"]}

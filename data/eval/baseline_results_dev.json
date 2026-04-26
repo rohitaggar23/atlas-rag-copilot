@@ -1,0 +1,143 @@
+{
+  "retrieval": {
+    "dataset_size": 6,
+    "top_k": 5,
+    "summary": {
+      "recall@k": 1.0,
+      "mrr@k": 1.0,
+      "ndcg@k": 1.0
+    },
+    "examples": [
+      {
+        "query": "When is a red-team review mandatory for a generative AI application?",
+        "recall@k": 1.0,
+        "mrr@k": 1.0,
+        "ndcg@k": 1.0,
+        "top_documents": [
+          "01-ai-governance-policy",
+          "04-security-controls-for-genai",
+          "05-incident-response-runbook",
+          "03-data-retention-and-pii-standard",
+          "02-model-risk-management-standard"
+        ]
+      },
+      {
+        "query": "How often do Tier 3 models need independent validation after launch?",
+        "recall@k": 1.0,
+        "mrr@k": 1.0,
+        "ndcg@k": 1.0,
+        "top_documents": [
+          "02-model-risk-management-standard",
+          "01-ai-governance-policy",
+          "06-vendor-assessment-policy",
+          "05-incident-response-runbook",
+          "03-data-retention-and-pii-standard"
+        ]
+      },
+      {
+        "query": "How long can production prompt and response logs be retained by default?",
+        "recall@k": 1.0,
+        "mrr@k": 1.0,
+        "ndcg@k": 1.0,
+        "top_documents": [
+          "03-data-retention-and-pii-standard",
+          "01-ai-governance-policy",
+          "04-security-controls-for-genai",
+          "02-model-risk-management-standard"
+        ]
+      },
+      {
+        "query": "What controls are required when the model can execute code?",
+        "recall@k": 1.0,
+        "mrr@k": 1.0,
+        "ndcg@k": 1.0,
+        "top_documents": [
+          "04-security-controls-for-genai",
+          "01-ai-governance-policy",
+          "05-incident-response-runbook",
+          "02-model-risk-management-standard",
+          "03-data-retention-and-pii-standard"
+        ]
+      },
+      {
+        "query": "How quickly must containment actions start for a Severity 1 incident?",
+        "recall@k": 1.0,
+        "mrr@k": 1.0,
+        "ndcg@k": 1.0,
+        "top_documents": [
+          "05-incident-response-runbook",
+          "02-model-risk-management-standard",
+          "01-ai-governance-policy",
+          "06-vendor-assessment-policy",
+          "03-data-retention-and-pii-standard"
+        ]
+      },
+      {
+        "query": "What vendor changes trigger a re-assessment?",
+        "recall@k": 1.0,
+        "mrr@k": 1.0,
+        "ndcg@k": 1.0,
+        "top_documents": [
+          "06-vendor-assessment-policy",
+          "01-ai-governance-policy",
+          "02-model-risk-management-standard",
+          "03-data-retention-and-pii-standard",
+          "05-incident-response-runbook"
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "dataset_size": 6,
+    "summary": {
+      "token_f1": 0.7225,
+      "keyword_recall": 1.0,
+      "groundedness": 1.0,
+      "avg_citation_count": 1.3333
+    },
+    "examples": [
+      {
+        "query": "When is a red-team review mandatory for a generative AI application?",
+        "token_f1": 0.8261,
+        "keyword_recall": 1.0,
+        "groundedness": 1.0,
+        "citation_count": 1
+      },
+      {
+        "query": "How often do Tier 3 models need independent validation after launch?",
+        "token_f1": 0.7742,
+        "keyword_recall": 1.0,
+        "groundedness": 1.0,
+        "citation_count": 1
+      },
+      {
+        "query": "How long can production prompt and response logs be retained by default?",
+        "token_f1": 0.8889,
+        "keyword_recall": 1.0,
+        "groundedness": 1.0,
+        "citation_count": 1
+      },
+      {
+        "query": "What controls are required when the model can execute code?",
+        "token_f1": 0.65,
+        "keyword_recall": 1.0,
+        "groundedness": 1.0,
+        "citation_count": 3
+      },
+      {
+        "query": "How quickly must containment actions start for a Severity 1 incident?",
+        "token_f1": 0.3556,
+        "keyword_recall": 1.0,
+        "groundedness": 1.0,
+        "citation_count": 1
+      },
+      {
+        "query": "What vendor changes trigger a re-assessment?",
+        "token_f1": 0.84,
+        "keyword_recall": 1.0,
+        "groundedness": 1.0,
+        "citation_count": 1
+      }
+    ]
+  }
+}

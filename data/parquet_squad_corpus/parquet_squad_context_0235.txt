@@ -1,0 +1,3 @@
+Title: IPod
+
+Originally, a FireWire connection to the host computer was used to update songs or recharge the battery. The battery could also be charged with a power adapter that was included with the first four generations.

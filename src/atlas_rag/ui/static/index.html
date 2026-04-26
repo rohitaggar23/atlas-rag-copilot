@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas RAG Copilot</title>
+    <link rel="stylesheet" href="/app/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Atlas navigation">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">A</div>
+          <div>
+            <div class="brand__name">Atlas RAG</div>
+            <div class="brand__meta">Hybrid retrieval copilot</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="#workspace">Workspace</a>
+          <a href="#retrieval">Retrieval</a>
+          <a href="#evaluation">Evaluation</a>
+        </nav>
+
+        <div class="status-panel">
+          <div class="status-panel__label">System status</div>
+          <div class="status-pill" id="health-status">Checking</div>
+          <div class="status-grid">
+            <div>
+              <span id="health-documents">0</span>
+              <small>documents</small>
+            </div>
+            <div>
+              <span id="health-chunks">0</span>
+              <small>chunks</small>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="topbar" id="workspace">
+          <div>
+            <p class="eyebrow">Grounded answer workspace</p>
+            <h1>Ask, inspect, and evaluate retrieval quality from one dashboard.</h1>
+          </div>
+          <div class="topbar__actions">
+            <button id="ingest-sample-btn" class="button button--primary">Ingest Corpus</button>
+            <button id="refresh-docs-btn" class="button">Refresh</button>
+          </div>
+        </section>
+
+        <section class="metrics-strip" aria-label="Evaluation summary">
+          <div class="metric-tile">
+            <span>Recall@5</span>
+            <strong>79.8%</strong>
+            <div class="bar"><i style="width: 79.8%"></i></div>
+          </div>
+          <div class="metric-tile">
+            <span>MRR@5</span>
+            <strong>69.0%</strong>
+            <div class="bar bar--coral"><i style="width: 69%"></i></div>
+          </div>
+          <div class="metric-tile">
+            <span>NDCG@5</span>
+            <strong>71.7%</strong>
+            <div class="bar bar--gold"><i style="width: 71.7%"></i></div>
+          </div>
+          <div class="metric-tile">
+            <span>Groundedness</span>
+            <strong>100%</strong>
+            <div class="bar bar--green"><i style="width: 100%"></i></div>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <form class="query-panel panel" id="query-form">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Question</p>
+                <h2>Copilot query</h2>
+              </div>
+              <span class="mode-chip">offline default</span>
+            </div>
+
+            <label class="field">
+              <span>Question</span>
+              <textarea id="query" rows="5" placeholder="When is a red-team review mandatory?"></textarea>
+            </label>
+
+            <div class="control-grid">
+              <label class="toggle">
+                <input type="checkbox" id="use-multi-query" checked />
+                <span>Multi-query</span>
+              </label>
+              <label class="toggle">
+                <input type="checkbox" id="use-hyde" />
+                <span>HyDE</span>
+              </label>
+              <label class="field field--compact">
+                <span>Top k</span>
+                <input type="number" id="top-k" value="8" min="1" max="20" />
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" id="ask-btn" class="button button--primary">Generate Answer</button>
+              <button type="button" id="retrieve-btn" class="button">Inspect Retrieval</button>
+            </div>
+
+            <div id="ingest-status" class="inline-status" aria-live="polite"></div>
+          </form>
+
+          <section class="panel evidence-panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Corpus</p>
+                <h2>Indexed documents</h2>
+              </div>
+              <span class="count-chip" id="document-count">0</span>
+            </div>
+            <div id="documents" class="document-list"></div>
+          </section>
+        </section>
+
+        <section class="result-grid">
+          <section class="panel answer-panel">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Answer</p>
+                <h2>Grounded response</h2>
+              </div>
+              <div class="score-pair">
+                <span id="answer-confidence">0.00</span>
+                <small>confidence</small>
+              </div>
+            </div>
+            <div id="answer-panel" class="empty-state">Submit a query to generate a cited answer.</div>
+          </section>
+
+          <section class="panel" id="retrieval">
+            <div class="panel__header">
+              <div>
+                <p class="eyebrow">Retrieval</p>
+                <h2>Candidate inspection</h2>
+              </div>
+              <div class="score-pair">
+                <span id="retrieval-count">0</span>
+                <small>candidates</small>
+              </div>
+            </div>
+            <div id="retrieval-panel" class="empty-state">Run retrieval inspection to view ranked chunks.</div>
+          </section>
+        </section>
+
+        <section class="panel evaluation-panel" id="evaluation">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Evaluation</p>
+              <h2>Offline benchmark</h2>
+            </div>
+            <button id="eval-btn" class="button">Run Evaluation</button>
+          </div>
+          <pre id="eval-output">Evaluation output will appear here.</pre>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app/app.js"></script>
+  </body>
+</html>

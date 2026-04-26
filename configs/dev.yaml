@@ -1,0 +1,35 @@
+app_name: AtlasRAG
+config_name: dev
+
+workspace_dir: .atlas_rag
+index_dir: .atlas_rag/index
+log_dir: .atlas_rag/logs
+feedback_path: .atlas_rag/feedback/feedback.jsonl
+trace_path: .atlas_rag/logs/traces.jsonl
+
+embedding_provider: hash
+embedding_dim: 768
+vector_store_backend: local
+sparse_store_backend: bm25
+
+llm_provider: extractive
+llm_model: offline-extractive
+
+reranker_provider: lexical
+
+default_top_k: 10
+dense_top_k: 24
+sparse_top_k: 24
+rerank_top_k: 12
+max_context_tokens: 2200
+
+parent_chunk_size_chars: 2600
+child_chunk_size_chars: 1000
+chunk_overlap_chars: 160
+
+response_max_citations: 6
+rrf_k: 60
+hybrid_alpha: 0.55
+default_multi_query: true
+default_hyde: false
+enable_query_decomposition: true
